@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arte en Yeso-Cemento | @creacionesorlandocesar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f9f6f1;
+      --surface: #ffffff;
+      --navy: #14283e;          /* Azul corporativo */
+      --navy-light: #1f3c5c;
+      --gold: #c59b4b;          /* Dorado elegante */
+      --gold-soft: #e6d0a1;
+      --text: #2c2724;
+      --muted: #6f665d;
+      --border: #e8e0d5;
+      --wa: #25d366;
+      --wa-dark: #1da851;
+      --shadow: 0 18px 40px rgba(20, 40, 62, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Barra superior */
+    .topbar {
+      background: var(--navy);
+      color: var(--gold-soft);
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* Navegación */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 246, 241, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .btn-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--navy);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 58px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(197, 155, 75, 0.14);
+      color: #8f6b29;
+      border: 1px solid rgba(197, 155, 75, 0.35);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      max-width: 560px;
+    }
+
+    .quote-box {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.38rem;
+      line-height: 1.35;
+      color: var(--navy);
+      border-left: 3px solid var(--gold);
+      padding-left: 18px;
+      margin: 24px 0 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Collage */
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .collage-item {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .collage-item.main {
+      grid-row: span 2;
+      height: 460px;
+    }
+
+    .collage-item.small {
+      height: 222px;
+    }
+
+    .collage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Secciones */
+    section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Banner de eventos */
+    .events-panel {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 48px 32px;
+      text-align: center;
+      border: 1px solid rgba(197, 155, 75, 0.35);
+      box-shadow: var(--shadow);
+    }
+
+    .events-panel h2 {
+      font-size: clamp(2rem, 3.4vw, 2.7rem);
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .events-panel p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .event-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(230, 208, 161, 0.45);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold-soft);
+    }
+
+    /* Galería */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(20, 40, 62, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-media {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      background: #ece6dc;
+      cursor: zoom-in;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.05);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(20, 40, 62, 0.88);
+      color: var(--gold-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-content h3 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .card-content p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f4f7f5;
+      color: #147439;
+      border: 1px solid #cce8d6;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+
+    .card-btn:hover {
+      background: var(--wa);
+      color: #fff;
+      border-color: var(--wa);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.86);
+      padding: 64px 24px 36px;
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    footer h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      max-width: 580px;
+      margin: 0 auto 20px;
+    }
+
+    .phone {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 26px;
+      letter-spacing: 0.5px;
+    }
+
+    .copy {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 30, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.4rem;
+      cursor: pointer;
+    }
+
+    /* Botón flotante */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42);
+      z-index: 90;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 34px;
+      }
+
+      .hero-collage {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .collage-item.main {
+        height: 340px;
+      }
+
+      .collage-item.small {
+        height: 162px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    ✨ Piezas únicas hechas a mano · Para información y pedidos: <strong>0412 - 376.24.23</strong>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <strong>Creaciones Orlando Cesar</strong>
+        <span>@creacionesorlandocesar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#contacto">Pedidos</a>
+      </nav>
+      <a class="btn-header" href="https://wa.me/584123762423?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20piezas%20de%20Arte%20en%20Yeso-Cemento" target="_blank" rel="noopener">
+        Hacer pedido
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">🕊️ Exclusividad en cada detalle</span>
+      <h1>Arte en Yeso-Cemento</h1>
+      <p>
+        Estas piezas combinan la fuerza del cemento con la delicadeza del yeso. Cada una es mezclada, vertida y pulida a mano. <strong>No hay dos iguales.</strong>
+      </p>
+      <p>
+        Cuando decoras con nuestro arte, no solo llenas un espacio, te llevas exclusividad. Con diferentes usos y aplicaciones.
+      </p>
+      <div class="quote-box">
+        “Haz de tu casa un reflejo de tu originalidad. Porque tu espacio merece exclusividad.”
+      </div>
+      <div class="hero-btns">
+        <a class="btn-wa" href="https://wa.me/584123762423?text=Hola%2C%20deseo%20hacer%20un%20pedido%20de%20Arte%20en%20Yeso-Cemento" target="_blank" rel="noopener">
+          📲 ¡Haz tu pedido antes de que se la lleven!
+        </a>
+        <a class="btn-outline" href="#catalogo">Ver colección</a>
+      </div>
+    </div>
+
+    <div class="hero-collage">
+      <div class="collage-item main">
+        <img src="IMG_20260927_120153_774_2.jpg" alt="Set azul marmoleado en yeso-cemento" />
+      </div>
+      <div class="collage-item small">
+        <img src="IMG_20260612_095036_169.jpg" alt="Set azul rey con jarrón y flores de yeso" />
+      </div>
+      <div class="collage-item small">
+        <img src="IMG_20260612_092028_738.jpg" alt="Set monocromático negro y blanco marmoleado" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Eventos -->
+  <section id="eventos">
+    <div class="events-panel">
+      <h2>Ideal también para recuerdos y eventos especiales</h2>
+      <p>
+        Personalizamos colores, texturas y combinaciones para que tu celebración sea inolvidable con detalles artesanales únicos.
+      </p>
+      <div class="event-pills">
+        <span class="pill">💍 Bodas</span>
+        <span class="pill">👑 15 Años</span>
+        <span class="pill">🕊️ Bautizos</span>
+        <span class="pill">🍼 Baby Shower</span>
+        <span class="pill">🎂 Cumpleaños</span>
+        <span class="pill">✨ Eventos Especiales</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="catalogo">
+    <div class="section-title">
+      <h2>Galería de Piezas</h2>
+      <p>Todas las fotografías corresponden a creaciones reales de nuestro taller. Haz clic en cualquier imagen para verla en grande.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">Todas (18)</button>
+      <button class="filter-btn" data-filter="sets">Sets y Bandejas</button>
+      <button class="filter-btn" data-filter="macetas">Macetas y Esferas</button>
+      <button class="filter-btn" data-filter="geometricos">Geométricos y Corazones</button>
+      <button class="filter-btn" data-filter="variedad">Jarrones y Variedad</button>
+    </div>
+
+    <div class="grid">
+      <!-- 1 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20261126_191017_457_2.jpg" alt="Dúo morado y amarillo en yeso-cemento" />
+        </div>
+        <div class="card-content">
+          <h3>Dúo Vibrante Morado & Amarillo</h3>
+          <p>Bandeja ovalada con jarrón, flores de yeso y recipiente hexagonal acanalado.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20D%C3%BAo%20Vibrante%20Morado%20y%20Amarillo" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260927_120153_774_2.jpg" alt="Set bandeja azul marmoleada con asas" />
+        </div>
+        <div class="card-content">
+          <h3>Set Azul Marmoleado</h3>
+          <p>Bandeja con asas azules, jarrón veteado con flores y porta-vela geométrico.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Azul%20Marmoleado" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260927_120001_486_2.jpg" alt="Set lila marmoleado en bandeja ovalada" />
+        </div>
+        <div class="card-content">
+          <h3>Set Lila Marmoleado</h3>
+          <p>Esfera marmoleada en tonos lavanda y cuenco geométrico sobre bandeja ovalada.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Lila%20Marmoleado" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260612_094238_790.jpg" alt="Set bandeja azul rey con jarrón y flores" />
+        </div>
+        <div class="card-content">
+          <h3>Set Azul Rey & Blanco</h3>
+          <p>Bandeja ovalada azul intenso con jarrón minimalista, flores de yeso y cuenco geométrico.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Azul%20Rey%20y%20Blanco" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260612_095036_169.jpg" alt="Set esfera y geométrico azul cielo marmoleado" />
+        </div>
+        <div class="card-content">
+          <h3>Set Cielo Marmoleado</h3>
+          <p>Esfera y recipiente geométrico con efecto oleaje azul sobre bandeja ovalada blanca.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Cielo%20Marmoleado" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260612_092028_738.jpg" alt="Set monocromático marmoleado negro y blanco" />
+        </div>
+        <div class="card-content">
+          <h3>Set Monocromático Galaxia</h3>
+          <p>Bandeja ovalada veteada en blanco y negro con cuenco acanalado y geométrico moteado.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Monocrom%C3%A1tico%20Galaxia" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260612_095056_686.jpg" alt="Set minimalista esfera gris claro sobre bandeja" />
+        </div>
+        <div class="card-content">
+          <h3>Set Esfera Minimalista</h3>
+          <p>Acabado cemento natural suave en tono gris perla, perfecto para espacios modernos.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Esfera%20Minimalista" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="card" data-category="sets">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Sets y Bandejas</span>
+          <img src="IMG_20260927_110941_096_2.jpg" alt="Set bandeja terrazo con borde dorado" />
+        </div>
+        <div class="card-content">
+          <h3>Set Terrazo Dorado</h3>
+          <p>Bandeja circular dorada con maceta rombo, cuenco terracota y detalle de huellita.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Terrazo%20Dorado" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="card" data-category="macetas">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Macetas y Esferas</span>
+          <img src="IMG_20260927_122327_955_2.jpg" alt="Esferas de color y cofre amarillo con tapa floral" />
+        </div>
+        <div class="card-content">
+          <h3>Esferas de Color & Cofre Flor</h3>
+          <p>Piezas en azul, verde esmeralda, marmoleado verde y amarillo con tapa floral.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesan%20las%20Esferas%20de%20Color%20y%20Cofre%20Flor" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card" data-category="macetas">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Macetas y Esferas</span>
+          <img src="IMG_20260927_121955_118_2.jpg" alt="Cilindro minimalista veteado violeta" />
+        </div>
+        <div class="card-content">
+          <h3>Cilindro Minimalista Veteado</h3>
+          <p>Acabado rústico pulido a mano con vetas violetas sutiles y base circular.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Cilindro%20Minimalista%20Veteado" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card" data-category="macetas">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Macetas y Esferas</span>
+          <img src="IMG_20260926_152940_886_2.jpg" alt="Macetas con textura rombo en blanco y rosa" />
+        </div>
+        <div class="card-content">
+          <h3>Macetas Textura Rombo</h3>
+          <p>Relieve geométrico elegante, ideal para velas, suculentas o recuerdos personalizados.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesan%20las%20Macetas%20Textura%20Rombo" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="card" data-category="geometricos">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Geométricos y Corazones</span>
+          <img src="IMG_20260612_093659_697.jpg" alt="Bandejas en forma de corazón marmoleadas" />
+        </div>
+        <div class="card-content">
+          <h3>Bandejas Corazón Marmoleadas</h3>
+          <p>Delicados alhajeros en forma de corazón con acabados en negro, verde y terracota.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesan%20las%20Bandejas%20Coraz%C3%B3n%20Marmoleadas" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="card" data-category="geometricos">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Geométricos y Corazones</span>
+          <img src="IMG_20260612_093210_673.jpg" alt="Cuencos geométricos facetados de colores" />
+        </div>
+        <div class="card-content">
+          <h3>Cuencos Geométricos Facetados</h3>
+          <p>Ideales para velas aromáticas, suculentas o recuerdos de eventos en tonos pastel y fucsia.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesan%20los%20Cuencos%20Geom%C3%A9tricos%20Facetados" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="card" data-category="geometricos">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Geométricos y Corazones</span>
+          <img src="IMG_20260612_095128_022.jpg" alt="Colección de porta-velas geométricos en mesa" />
+        </div>
+        <div class="card-content">
+          <h3>Colección Pastel & Fucsia</h3>
+          <p>Conjunto de cinco recipientes facetados en acabados marmoleados y moteados artesanales.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20la%20Colecci%C3%B3n%20Pastel%20y%20Fucsia" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="card" data-category="variedad">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Jarrones y Variedad</span>
+          <img src="IMG_20260612_091042_731.jpg" alt="Jarrones difusores con flores de yeso" />
+        </div>
+        <div class="card-content">
+          <h3>Jarrones Difusores con Flores</h3>
+          <p>Floreros minimalistas en tonos mostaza, blanco y marmoleados con flores de yeso perfumables.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesan%20los%20Jarrones%20Difusores%20con%20Flores" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="card" data-category="variedad">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Jarrones y Variedad</span>
+          <img src="IMG_20260611_201245_726.jpg" alt="Conjunto de jarrones, esferas y bandeja flor" />
+        </div>
+        <div class="card-content">
+          <h3>Set Mixto & Bandeja Flor</h3>
+          <p>Combinación de esferas marmoleadas, jarrones con flores y bandeja en forma de flor moteada.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20me%20interesa%20el%20Set%20Mixto%20y%20Bandeja%20Flor" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="card" data-category="variedad">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Jarrones y Variedad</span>
+          <img src="IMG_20260927_123222_693_2.jpg" alt="Variedad de piezas en yeso-cemento" />
+        </div>
+        <div class="card-content">
+          <h3>Colección de Taller</h3>
+          <p>Corazones, estrellas, huellitas, esferas marmoleadas y jarrones en distintos tonos.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20quiero%20ver%20la%20Colecci%C3%B3n%20de%20Taller" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="card" data-category="variedad">
+        <div class="card-media" onclick="openLightbox(this)">
+          <span class="card-badge">Jarrones y Variedad</span>
+          <img src="IMG_20260927_122536_473_2.jpg" alt="Exhibición amplia de piezas personalizadas" />
+        </div>
+        <div class="card-content">
+          <h3>Exhibición Personalizable</h3>
+          <p>Elaboramos pedidos al detal y al mayor para bodas, bautizos, 15 años y eventos.</p>
+          <a class="card-btn" href="https://wa.me/584123762423?text=Hola%2C%20quiero%20cotizar%20un%20pedido%20personalizado" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto">
+    <h2>¡Haz tu pedido antes de que se la lleven! 🕊️</h2>
+    <p>Para información, precios y pedidos personalizados comunícate directamente con nosotros:</p>
+    <div class="phone">📞 0412 - 376.24.23</div>
+    <a class="btn-wa" href="https://wa.me/584123762423?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20Arte%20en%20Yeso-Cemento" target="_blank" rel="noopener">
+      💬 Escribir por WhatsApp
+    </a>
+    <div class="copy">
+      © 2026 @creacionesorlandocesar · Arte en Yeso-Cemento
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <img id="lightboxImg" src="" alt="Vista ampliada" />
+  </div>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float" href="https://wa.me/584123762423?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Arte%20en%20Yeso-Cemento" target="_blank" rel="noopener" aria-label="WhatsApp">
+    💬
+  </a>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'todos' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target !== lightboxImg) {
+        lightbox.classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
